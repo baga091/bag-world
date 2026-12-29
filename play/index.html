@@ -29,6 +29,10 @@ if(window.DecompressionStream){const f=window.fetch;window.fetch=async(u,o)=>{
   if(String(u.url||u).split('?')[0].endsWith('.wasm')){try{const r=await f((u.url||u)+'.gz',o);if(r.ok)return new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm'}})}catch(e){}}
   return f(u,o)}}
 (async()=>{
+  if(!isSecureContext){ // the plain http address: the game needs the secure one
+    try{await fetch('https://'+location.host+'/updates/latest.json',{mode:'no-cors',cache:'no-store'});location.replace('https://'+location.host+location.pathname+location.search)}
+    catch(e){fail("The secure address of this website isn't ready yet. Please try again in a few hours.")}
+    return}
   const lack=Engine.getMissingFeatures({threads:false});
   if(lack.length){fail("This browser can't run the game. Please try an up-to-date Chrome, Edge or Firefox on a computer.");return}
   let n=parseInt(new URLSearchParams(location.search).get('u'))||0;
