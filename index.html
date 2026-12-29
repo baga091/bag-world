@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bag World</title>
+<meta name="description" content="A cozy co-op game about building a home together.">
+<style>
+@font-face{font-family:Jersey;src:url(Jersey15.ttf);font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#4f8a38;color:#fbeccb;font:22px/1.4 Jersey,system-ui,sans-serif}
+header{min-height:86vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:40px 16px;background:linear-gradient(#0000 60%,#2b1a12),url(base.png) center/cover;image-rendering:auto}
+h1{font-size:clamp(76px,15vw,168px);line-height:.9;margin:0;color:#ffd36b;-webkit-text-stroke:18px #2b1a12;paint-order:stroke fill}
+.lead{font-size:28px;margin:0;-webkit-text-stroke:7px #2b1a12;paint-order:stroke fill}
+.btn{display:inline-block;background:#e0c08c;color:#3a2418;text-decoration:none;font-size:32px;padding:12px 34px;border:4px solid #a8713d;outline:4px solid #2b1a12}.btn:hover,.btn:focus-visible{background:#f7e2a0;border-color:#e2a02c}
+.small{font-size:20px;-webkit-text-stroke:5px #2b1a12;paint-order:stroke fill}
+main{background:#2b1a12;padding:56px 16px 72px}section{max-width:920px;margin:0 auto 56px}h2{color:#ffd36b;font-size:40px;margin:0 0 14px;font-weight:400}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:n}li{counter-increment:n;background:#5b3a26;border:3px solid #8a5a38;padding:14px 18px 14px 64px;position:relative}li:before{content:counter(n);position:absolute;left:20px;top:6px;font-size:38px;color:#ffd36b}
+img{width:100%;height:auto;display:block;border:4px solid #8a5a38}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}p{margin:0 0 12px}
+</style></head><body>
+<header><h1>Bag World</h1><p class="lead">Build a home together with your friends.</p><a class="btn" href="download/Bag-World-Windows.zip">Download for Windows</a><span class="small">Early test version. You need an invite code to play online.</span></header>
+<main><section><h2>How to join</h2><ol>
+<li>Download the zip, right-click it and choose <b>Extract All</b>. Your Desktop is a good place.</li>
+<li>Open <b>Bag World.exe</b>. Windows may say it doesn't know the game, because it's new. If you trust the person who invited you, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>Create your character, choose <b>Play online</b> and type in your invite code. You only need it once.</li></ol></section>
+<section class="two"><img src="create.png" alt="The character creator" width="1280" height="720"><img src="together.png" alt="Four players standing around the fire" width="1280" height="720"></section>
+<section><h2>Updates</h2><p>You only download the game once. New versions arrive while you play: the game restarts and puts you back where you were.</p></section></main></body></html>
