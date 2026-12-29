@@ -30,7 +30,7 @@ if(window.DecompressionStream){const f=window.fetch;window.fetch=async(u,o)=>{
   return f(u,o)}}
 (async()=>{
   if(!isSecureContext){ // the plain http address: the game needs the secure one
-    try{await fetch('https://'+location.host+'/updates/latest.json',{mode:'no-cors',cache:'no-store'});location.replace('https://'+location.host+location.pathname+location.search)}
+    try{await fetch('https://'+location.host+'/updates/latest.json',{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(8000)});location.replace('https://'+location.host+location.pathname+location.search)}
     catch(e){fail("The secure address of this website isn't ready yet. Please try again in a few hours.")}
     return}
   const lack=Engine.getMissingFeatures({threads:false});
