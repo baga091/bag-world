@@ -1,4 +1,4 @@
-# How Fly.io runs the Bag World server: one small machine that stops when nobody plays and starts when somebody joins.
+# How Fly.io runs the Baga World server: one small machine that stops when nobody plays and starts when somebody joins.
 app = "APP_NAME"
 primary_region = "iad"
 kill_signal = "SIGTERM"

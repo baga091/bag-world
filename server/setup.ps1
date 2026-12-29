@@ -1,11 +1,11 @@
-# Puts the Bag World server on Fly.io, from Windows. Paste this into PowerShell:
+# Puts the Baga World server on Fly.io, from Windows. Paste this into PowerShell:
 #   irm https://raw.githubusercontent.com/baga091/bag-world/main/server/setup.ps1 | iex
 # Running it again is safe: the world, the players and the codes stay. It never sees your Fly.io password: you sign in on their page.
 function Install-BagWorld {
     $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     $from = if ($env:BAG_FROM) { $env:BAG_FROM } else { 'https://raw.githubusercontent.com/baga091/bag-world/main/server' }
-    $keep = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Bag World codes.txt'
+    $keep = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Baga World codes.txt'
     function Say($t) { Write-Host ''; Write-Host $t -ForegroundColor Cyan }
     function Oops($t) { Write-Host ''; Write-Host $t -ForegroundColor Yellow; Write-Host 'Nothing is broken. You can paste the same line again to carry on from here.' -ForegroundColor Yellow }
     function New-Code($n) {
@@ -40,7 +40,7 @@ function Install-BagWorld {
         }
         if (-not $app) { Oops 'Fly.io did not make the app. The reason is in the lines above. If it asks for a credit card, add it at https://fly.io/dashboard under Billing.'; return }
     }
-    $text = "Bag World: keep this file to yourself`r`n`r`nInvite code: $invite`r`nOwner code: $owner`r`nApp: $app`r`n`r`nFriends get the invite code. The owner code is only for you.`r`n"
+    $text = "Baga World: keep this file to yourself`r`n`r`nInvite code: $invite`r`nOwner code: $owner`r`nApp: $app`r`n`r`nFriends get the invite code. The owner code is only for you.`r`n"
     [IO.File]::WriteAllText($keep, $text)
     flyctl secrets set "BAG_INVITE=$invite" "BAG_OWNER=$owner" -a $app --stage | Out-Null
     if ($LASTEXITCODE -ne 0) { Oops 'The codes could not be stored at Fly.io.'; return }
@@ -69,6 +69,6 @@ function Install-BagWorld {
     Write-Host ''; Write-Host 'Add these two records in GoDaddy, under DNS for bagaworld.com:'
     Write-Host "  Type A      Name play   Value $v4"
     Write-Host "  Type AAAA   Name play   Value $v6"
-    Write-Host ''; Write-Host 'Your two codes are saved on your Desktop, in "Bag World codes.txt". Keep the owner code to yourself.'
+    Write-Host ''; Write-Host 'Your two codes are saved on your Desktop, in "Baga World codes.txt". Keep the owner code to yourself.'
 }
 Install-BagWorld
