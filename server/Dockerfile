@@ -2,7 +2,7 @@
 # The Baga World server. The checksum is the one of the download, so a damaged or swapped file is refused.
 FROM ubuntu:24.04 AS get
 RUN apt-get update -qq && apt-get install -y -qq unzip >/dev/null
-ADD --checksum=sha256:53645068642fb0bdc42342240a2ded892bc827bafed441ce9f3433de72c5a3d5 https://raw.githubusercontent.com/baga091/bag-world/main/download/bagworld-server.zip /s.zip
+ADD --checksum=sha256:bebfad0af5aea43a340a391fe12d0f7482a3ab514a4e6a82a29d4767479bca76 https://raw.githubusercontent.com/baga091/bag-world/main/download/bagworld-server.zip /s.zip
 RUN unzip -oq /s.zip -d /game && chmod 755 /game/bagworld
 FROM ubuntu:24.04
 RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates fontconfig >/dev/null && rm -rf /var/lib/apt/lists/* && useradd --system --uid 900 bagworld
